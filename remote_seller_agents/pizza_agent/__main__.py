@@ -75,10 +75,14 @@ async def pizza_seller_agent(
 
 @click.command()
 @click.option("--host", "host", default="0.0.0.0")
-@click.option("--port", "port", default=10000)
+@click.option("--port", "port", default=None)
 def main(host, port):
     """Entry point for the ACP + LangGraph Pizza Seller Agent."""
     try:
+        # Use PORT environment variable if set (for Cloud Run), otherwise use provided port or default
+        if port is None:
+            port = int(os.environ.get("PORT", 10000))
+        
         print(f"Starting ACP Pizza Agent Server at http://{host}:{port}")
         print(f"You can discover agents at http://{host}:{port}/agents")
         

@@ -75,10 +75,14 @@ async def burger_seller_agent(
 
 @click.command()
 @click.option("--host", "host", default="0.0.0.0")
-@click.option("--port", "port", default=10001)
+@click.option("--port", "port", default=None)
 def main(host, port):
     """Entry point for the ACP + CrewAI Burger Seller Agent."""
     try:
+        # Use PORT environment variable if set (for Cloud Run), otherwise use provided port or default
+        if port is None:
+            port = int(os.environ.get("PORT", 10001))
+        
         print(f"Starting ACP Burger Agent Server at http://{host}:{port}")
         print(f"You can discover agents at http://{host}:{port}/agents")
         
