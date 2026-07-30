@@ -10,6 +10,15 @@ dependencies = [
     "gradio>=5.38.2",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=8.4.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
 [tool.hatch.build.targets.wheel]
 packages = ["."]
 
